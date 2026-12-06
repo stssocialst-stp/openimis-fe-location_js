@@ -147,5 +147,6 @@
   "location.gql_mutation_create_health_facilities_perms": "Location | Mutation Create Health Facilities",
   "location.gql_mutation_edit_health_facilities_perms": "Location | Mutation Edit Health Facilities",
   "location.gql_mutation_delete_health_facilities_perms": "Location | Mutation Delete Health Facilities",
-  "location.deleteHealthFacility.buttonText": "Delete"
+  "location.deleteHealthFacility.buttonText": "Delete",
+  "location.locations.quickSearch.placeholder": "Filter by code or name..."
 }

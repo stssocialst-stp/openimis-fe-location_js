@@ -8,7 +8,7 @@ import MoveIcon from "@material-ui/icons/Shuffle";
 import DeleteIcon from "@material-ui/icons/Delete";
 import ReplayIcon from "@material-ui/icons/Replay";
 import Tooltip from "@material-ui/core/Tooltip";
-import { formatMessage, formatMessageWithValues, SearcherPane, ProgressOrError } from "@stssocialst-stp/fe-core";
+import { formatMessage, formatMessageWithValues, SearcherPane, ProgressOrError, QuickSearchBar } from "@stssocialst-stp/fe-core";
 import EditLocationDialog from "./EditLocationDialog";
 import MoveLocationDialog from "./MoveLocationDialog";
 import DeleteLocationDialog from "../components/DeleteLocationDialog";
@@ -142,13 +142,19 @@ class ResultPane extends Component {
       inlineValue,
       onChange,
       readOnly,
+      query,
     } = this.props;
+    const q = (query || "").trim().toLowerCase();
+    // keep the original index: onDelete(l, idx) relies on it
+    const visible = (locations || [])
+      .map((l, idx) => ({ l, idx }))
+      .filter(({ l }) => !q || `${l.code || ""} ${l.name || ""}`.toLowerCase().includes(q));
     return (
       <Fragment>
         <ProgressOrError progress={fetching} error={error} />
         {!!fetched && !!locations && !error && (
           <List component="nav">
-            {locations.map((l, idx) => (
+            {visible.map(({ l, idx }) => (
               <ListItem
                 key={`location-${type}-${idx}`}
                 button
@@ -193,6 +199,8 @@ class ResultPane extends Component {
 const StyledResultPane = withTheme(withStyles(styles)(ResultPane));
 
 class TypeLocationsPaper extends Component {
+  state = { query: "" };
+
   render() {
     const {
       classes,
@@ -231,7 +239,26 @@ class TypeLocationsPaper extends Component {
           SearchIcon={ReplayIcon}
           actions={actions}
           readOnly={readOnly}
-          resultsPane={<StyledResultPane onEdit={onEdit} rights={rights} readOnly={readOnly} {...others} />}
+          resultsPane={
+            <Fragment>
+              <div style={{ padding: "8px 16px 0" }}>
+                <QuickSearchBar
+                  value={this.state.query}
+                  onChange={(query) => this.setState({ query })}
+                  placeholder={formatMessage(this.props.intl, "location", "locations.quickSearch.placeholder")}
+                  enableShortcut={false}
+                  debounceMs={150}
+                />
+              </div>
+              <StyledResultPane
+                onEdit={onEdit}
+                rights={rights}
+                readOnly={readOnly}
+                query={this.state.query}
+                {...others}
+              />
+            </Fragment>
+          }
         />
       </Paper>
     );
@@ -242,4 +269,4 @@ const mapStateToProps = (state) => ({
   rights: !!state.core && !!state.core.user && !!state.core.user.i_user ? state.core.user.i_user.rights : [],
 });
 
-export default withTheme(connect(mapStateToProps)(withStyles(styles)(TypeLocationsPaper)));
+export default injectIntl(withTheme(connect(mapStateToProps)(withStyles(styles)(TypeLocationsPaper))));
