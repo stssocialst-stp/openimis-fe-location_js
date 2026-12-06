@@ -161,6 +161,9 @@ class HealthFacilitiesSearcher extends Component {
     return (
       <Fragment>
         <Searcher
+            quickSearch={{ filterKey: "search", placeholder: "Pesquisar por código, nome..." }}
+            persistFilters
+            searcherKey="location_health_facilities"
           module="location"
           rowsPerPageOptions={this.rowsPerPageOptions}
           defaultPageSize={this.defaultPageSize}
