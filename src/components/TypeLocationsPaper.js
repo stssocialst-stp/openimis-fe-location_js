@@ -159,26 +159,36 @@ class ResultPane extends Component {
                 key={`location-${type}-${idx}`}
                 button
                 selected={location && location.id === l.id}
+                style={
+                  location && location.id === l.id
+                    ? { backgroundColor: "rgba(15, 118, 110, 0.12)", borderLeft: "3px solid #0F766E" }
+                    : undefined
+                }
                 onClick={(e) => !!l.uuid && !!onSelect && !readOnly && onSelect(l)}
                 onDoubleClick={(e) => !!l.uuid && !readOnly && rights.includes(RIGHT_LOCATION_EDIT) && onEdit(l)}
                 className={!l.uuid || !!l.clientMutationId ? classes.lockedRow : null}
               >
-                <ListItemText>
-                  {l.code} - {l.name}
-                </ListItemText>
+                <ListItemText
+                  primary={`${l.code} - ${l.name}`}
+                  primaryTypographyProps={{
+                    noWrap: true,
+                    title: `${l.code} - ${l.name}`,
+                    style: { paddingRight: 64, fontWeight: location && location.id === l.id ? 600 : 400 },
+                  }}
+                />
                 {!!l.uuid && (
                   <ListItemSecondaryAction>
                     {!!onMove && rights.includes(RIGHT_LOCATION_MOVE) && (
-                      <Tooltip title="Move">
-                        <IconButton onClick={(e) => onMove(l)}>
-                          <MoveIcon />
+                      <Tooltip title="Mover">
+                        <IconButton size="small" aria-label="Mover" onClick={(e) => onMove(l)}>
+                          <MoveIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
                     )}
                     {!!onDelete && rights.includes(RIGHT_LOCATION_DELETE) && (
-                      <Tooltip title="Delete">
-                        <IconButton edge="end" onClick={(e) => onDelete(l, idx)}>
-                          <DeleteIcon />
+                      <Tooltip title="Eliminar">
+                        <IconButton size="small" edge="end" aria-label="Eliminar" onClick={(e) => onDelete(l, idx)}>
+                          <DeleteIcon fontSize="small" />
                         </IconButton>
                       </Tooltip>
                     )}
