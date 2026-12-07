@@ -255,7 +255,7 @@ class TypeLocationsPaper extends Component {
                 <QuickSearchBar
                   value={this.state.query}
                   onChange={(query) => this.setState({ query })}
-                  placeholder={formatMessage(this.props.intl, "location", "locations.quickSearch.placeholder")}
+                  placeholder="Filtrar..."
                   enableShortcut={false}
                   debounceMs={150}
                 />
