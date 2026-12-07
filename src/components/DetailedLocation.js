@@ -32,20 +32,18 @@ class DetailedLocation extends Component {
 
   computeState = () => {
     const { value } = this.props;
-    let region = !!value ? value.parent : null;
-    let district = value;
-    while (!!region && !!region.parent) {
-      district = region;
-      region = region.parent;
+    const chain = [];
+    let curr = value ? { ...value } : null;
+    while (curr) {
+      chain.unshift(curr);
+      curr = curr.parent || null;
     }
-    let state = {
-      "location_-2": region,
-      "location_-1": district,
+    const state = {
+      "location_-2": chain[0] || null,
+      "location_-1": chain[1] || null,
     };
-    let v = !!value ? { ...value } : null;
     _.times(this.locationTypes.length - 2, (i) => {
-      state[`location_${this.locationTypes.length - 3 - i}`] = v;
-      v = !!v ? v.parent : null;
+      state[`location_${i}`] = chain[i + 2] || null;
     });
     this.setState({ ...state });
   };
